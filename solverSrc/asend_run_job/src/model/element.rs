@@ -1,7 +1,7 @@
 use crate::diff_doub::*;
 use crate::list_ent::*;
 
-use std::collections::LinkedList;
+use std::collections::{LinkedList, BTreeMap};
 
 //dup1
 
@@ -241,7 +241,7 @@ pub struct Element {
     pub comp_dvars : LinkedList<usize>,
     pub sect_ptr : usize,
     pub is_active : bool,
-    pub user_status : String,
+    pub user_status : BTreeMap<String, Vec<f64>>,
 }
 
 impl Element {
@@ -262,7 +262,7 @@ impl Element {
             comp_dvars : LinkedList::new(),
             sect_ptr : 0usize,
             is_active : true,
-            user_status : String::from(""),
+            user_status : BTreeMap::new(),
         }
     }
 }
